@@ -1,154 +1,41 @@
 import Image from "next/image";
+import { cn } from "@/lib/utils";
 import BlurFade from "./magicui/blur-fade";
 
-interface ImageGalleryProps {
-  images: Array<{
-    src: string;
-    alt: string;
-  }> | ReadonlyArray<{
-    readonly src: string;
-    readonly alt: string;
-  }>;
-  delay?: number;
+interface GalleryItem {
+  readonly src: string;
+  readonly alt: string;
+  /** Tile width on a 6-column grid; each row should add up to 6 */
+  readonly span: 2 | 3 | 4;
+  /** CSS object-position, for photos whose subject is off-centre */
+  readonly position?: string;
 }
 
-export function ImageGallery({ images, delay = 0.04 }: ImageGalleryProps) {
+const SPAN = { 2: "sm:col-span-2", 3: "sm:col-span-3", 4: "sm:col-span-4" };
+
+/** Phones get a wide first photo, then two columns of squares. */
+export function ImageGallery({ images, delay = 0.04 }: { images: readonly GalleryItem[]; delay?: number }) {
   return (
-    <div className="grid md:grid-cols-3 gap-4 px-4 max-w-6xl mx-auto">
-      {/* Desktop: First Column */}
-      <div className="hidden md:grid gap-4">
-        <BlurFade delay={delay}>
-          <div className="h-[250px] overflow-hidden rounded-xl">
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-6">
+      {images.map(({ src, alt, span, position }, i) => (
+        <BlurFade key={src} delay={delay + i * 0.05} className={cn(i === 0 && "col-span-2", SPAN[span])}>
+          <div
+            className={cn(
+              "relative overflow-hidden rounded-xl bg-muted sm:aspect-auto sm:h-[240px]",
+              i === 0 ? "aspect-video" : "aspect-square"
+            )}
+          >
             <Image
-              src="/gallery/5.jpeg"
-              alt="Outdoor adventure"
-              width={400}
-              height={250}
-              className="w-full h-full object-cover"
+              src={src}
+              alt={alt}
+              fill
+              sizes={`(min-width: 640px) ${span * 105}px, ${i === 0 ? 100 : 50}vw`}
+              className="object-cover"
+              style={{ objectPosition: position }}
             />
           </div>
         </BlurFade>
-        <BlurFade delay={delay + 0.1}>
-          <div className="h-[250px] overflow-hidden rounded-xl">
-            <Image
-              src="/gallery/4.jpg"
-              alt="Team photo"
-              width={400}
-              height={250}
-              className="w-full h-full object-cover"
-            />
-          </div>
-        </BlurFade>
-        <BlurFade delay={delay + 0.2}>
-          <div className="h-[250px] overflow-hidden rounded-xl">
-            <Image
-              src="/gallery/9.jpg"
-              alt="Travel memory"
-              width={400}
-              height={250}
-              className="w-full h-full object-cover"
-            />
-          </div>
-        </BlurFade>
-      </div>
-
-      {/* Desktop: Middle Column */}
-      <div className="hidden md:grid gap-4">
-        <BlurFade delay={delay + 0.15}>
-          <div className="h-[250px] overflow-hidden rounded-xl">
-            <Image
-              src="/gallery/2.jpg"
-              alt="Team photo"
-              width={400}
-              height={250}
-              className="w-full h-full object-cover"
-            />
-          </div>
-        </BlurFade>
-        <BlurFade delay={delay + 0.25}>
-          <div className="h-[500px] overflow-hidden rounded-xl">
-            <Image
-              src="/gallery/1.jpg"
-              alt="Underwater scene"
-              width={400}
-              height={500}
-              className="w-full h-full object-cover object-center scale-110"
-              priority
-            />
-          </div>
-        </BlurFade>
-      </div>
-
-      {/* Desktop: Last Column */}
-      <div className="hidden md:grid gap-4">
-        <BlurFade delay={delay + 0.2}>
-          <div className="h-[250px] overflow-hidden rounded-xl">
-            <Image
-              src="/gallery/3.jpg"
-              alt="Presentation"
-              width={400}
-              height={250}
-              className="w-full h-full object-cover"
-            />
-          </div>
-        </BlurFade>
-        <BlurFade delay={delay + 0.3}>
-          <div className="h-[250px] overflow-hidden rounded-xl">
-            <Image
-              src="/gallery/8.jpg"
-              alt="Team celebration"
-              width={400}
-              height={250}
-              className="w-full h-full object-cover"
-            />
-          </div>
-        </BlurFade>
-        <BlurFade delay={delay + 0.4}>
-          <div className="h-[250px] overflow-hidden rounded-xl">
-            <Image
-              src="/gallery/7.jpeg"
-              alt="Group meeting"
-              width={400}
-              height={250}
-              className="w-full h-full object-cover"
-            />
-          </div>
-        </BlurFade>
-      </div>
-
-      {/* Mobile Layout */}
-      <div className="md:hidden grid grid-cols-2 gap-3">
-        <BlurFade delay={delay}>
-          <div className="aspect-square overflow-hidden rounded-xl">
-            <Image src="/gallery/5.jpeg" alt="Outdoor adventure" width={400} height={400} className="w-full h-full object-cover" />
-          </div>
-        </BlurFade>
-        <BlurFade delay={delay + 0.05}>
-          <div className="aspect-square overflow-hidden rounded-xl">
-            <Image src="/gallery/2.jpg" alt="Team photo" width={400} height={400} className="w-full h-full object-cover" />
-          </div>
-        </BlurFade>
-        <BlurFade delay={delay + 0.1}>
-          <div className="aspect-square overflow-hidden rounded-xl">
-            <Image src="/gallery/4.jpg" alt="Team walking" width={400} height={400} className="w-full h-full object-cover" />
-          </div>
-        </BlurFade>
-        <BlurFade delay={delay + 0.15}>
-          <div className="aspect-square overflow-hidden rounded-xl">
-            <Image src="/gallery/1.jpg" alt="Underwater scene" width={400} height={400} className="w-full h-full object-cover object-center scale-110" />
-          </div>
-        </BlurFade>
-        <BlurFade delay={delay + 0.2}>
-          <div className="aspect-square overflow-hidden rounded-xl">
-            <Image src="/gallery/9.jpg" alt="Travel memory" width={400} height={400} className="w-full h-full object-cover" />
-          </div>
-        </BlurFade>
-        <BlurFade delay={delay + 0.25}>
-          <div className="aspect-square overflow-hidden rounded-xl">
-            <Image src="/gallery/8.jpg" alt="Team celebration" width={400} height={400} className="w-full h-full object-cover" />
-          </div>
-        </BlurFade>
-      </div>
+      ))}
     </div>
   );
 }

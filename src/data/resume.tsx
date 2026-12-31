@@ -530,38 +530,18 @@ export const DATA = {
     },
 
   ],
+  // "span" is the tile's width on a 6-column grid (each row adds up to 6); "position" sets the crop
   gallery: [
-    {
-      src: "/gallery/1.jpg",
-      alt: "Exploring new places"
-    },
-    {
-      src: "/gallery/2.jpg",
-      alt: "Team collaboration"
-    },
-    {
-      src: "/gallery/3.jpg",
-      alt: "Presentation moment"
-    },
-    {
-      src: "/gallery/4.jpg",
-      alt: "Team building"
-    },
-    {
-      src: "/gallery/5.jpeg",
-      alt: "Outdoor adventures"
-    },
-    {
-      src: "/gallery/7.jpeg",
-      alt: "Group discussion"
-    },
-    {
-      src: "/gallery/8.jpg",
-      alt: "Team celebration"
-    },
-    {
-      src: "/gallery/9.jpg",
-      alt: "Travel memories"
-    }
+    { src: "/gallery/nz/coast-path.jpg", alt: "Looking out to sea from a coastal path in New Zealand", span: 4, position: "50% 75%" },
+    { src: "/gallery/library.jpg", alt: "Looking up at the dome of the State Library in Melbourne", span: 2 },
+    { src: "/gallery/nz/car.jpg", alt: "A white Audi parked on a black sand beach", span: 2 },
+    { src: "/gallery/nz/cat.jpg", alt: "A grey and white cat lying in the sun", span: 2 },
+    { src: "/gallery/nz/ritesh-cliffs.jpg", alt: "Me smiling above the cliffs on a hike in New Zealand", span: 2, position: "88% 50%" },
+    { src: "/gallery/laptop.jpg", alt: "My laptop on a rooftop table with the city behind it", span: 2 },
+    { src: "/gallery/nz/sheep.jpg", alt: "Sheep on a hill above a seaside town", span: 4 },
+    { src: "/gallery/skydive.jpg", alt: "Me skydiving over the coast", span: 3 },
+    { src: "/gallery/nz/cliffs.jpg", alt: "Green cliffs and surf along the New Zealand coast", span: 3 },
+    { src: "/gallery/nz/auckland.jpg", alt: "Auckland's skyline across the harbour", span: 4 },
+    { src: "/gallery/talk.jpg", alt: "A talk in a lecture theatre", span: 2 },
   ],
 } as const;
