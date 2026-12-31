@@ -20,7 +20,14 @@ const config = {
     },
     extend: {
       fontFamily: {
-        sans: ["var(--font-sans)", ...fontFamily.sans],
+        sans: ['"Helvetica Neue"', "var(--font-fallback)", ...fontFamily.sans],
+      },
+      // The site uses one weight, Medium. Hierarchy comes from size and color.
+      fontWeight: {
+        normal: "500",
+        medium: "500",
+        semibold: "500",
+        bold: "500",
       },
       colors: {
         border: "hsl(var(--border))",

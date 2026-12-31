@@ -64,6 +64,14 @@
       --input: 0 0% 14.9%;
       --ring: 0 0% 83.1%;
     }
+    /* Aliases in the --color-* naming some third-party components read (e.g. contribution-skyline).
+       Declared on the root element, so they resolve against .dark too. */
+    :root {
+      --color-background: hsl(var(--background));
+      --color-foreground: hsl(var(--foreground));
+      --color-border: hsl(var(--border));
+      --color-muted-foreground: hsl(var(--muted-foreground));
+    }
   .theme {
         --animate-marquee: marquee var(--duration) infinite linear;
         --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
@@ -76,6 +84,16 @@
     }
     body {
       @apply bg-background text-foreground;
+    }
+    b,
+    strong {
+      font-weight: inherit;
+    }
+    /* All site text is lowercase. Buttons are listed because Tailwind's reset opts them out. */
+    body,
+    button,
+    select {
+      text-transform: lowercase;
     }
   }
 
@@ -180,6 +198,11 @@ code[data-line-numbers-max-digits="3"] > [data-line]::before {
 
 .mood-in {
   animation: moodIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mood-in {
+    animation: none;
+  }
 }
 
 /* Dotted cork-board grid */

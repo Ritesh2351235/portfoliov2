@@ -1,5 +1,5 @@
 import { Icons } from "@/components/icons";
-import { HomeIcon, NotebookIcon, NotebookPenIcon } from "lucide-react";
+import { HomeIcon } from "lucide-react";
 
 export const DATA = {
   name: "Ritesh Hiremath",
@@ -8,10 +8,17 @@ export const DATA = {
   location: "Melbourne, Australia",
   locationLink: "https://www.google.com/maps/place/melbourne",
   description:
-    "24 y/o software developer based in Melbourne. I build SaaS products, AI agents & apps.",
+    "I'm a software developer in Melbourne. I build apps and AI products, and I like getting them out fast.",
   summary:
-    "I'm a software developer at [Sweethawk](https://sweethawk.com), where I build and scale SaaS apps for Zendesk with Ruby on Rails and PostgreSQL. On the side I ship AI agents and side projects through [MagicLabs](https://www.magiclabs.studio). I've won **5+ international hackathons** and love turning ideas into products that people actually use.",
-  avatarUrl: "/ritesh-5.jpg",
+    "I work at [Sweethawk](https://sweethawk.com), a B2B SaaS company that makes apps for Zendesk. I've also built and shipped 9 products of my own, doing everything from the idea and design to the launch. I love building with AI, and I'm happiest when a deadline is close. That's how I've won **5+ international hackathons**.",
+  // Previous hero copy, used by the "classic" landing layout (see LAYOUT in src/app/page.tsx)
+  classic: {
+    description:
+      "24 y/o software developer based in Melbourne. I build SaaS products, AI agents & apps.",
+    summary:
+      "I'm a software developer at [Sweethawk](https://sweethawk.com), where I build and scale SaaS apps for Zendesk with Ruby on Rails and PostgreSQL. On the side I ship AI agents and side projects through [MagicLabs](https://www.magiclabs.studio). I've won **5+ international hackathons** and love turning ideas into products that people actually use.",
+  },
+  avatarUrl: "/ritesh-6.jpg",
   skills: [
     "React",
     "Next.js",
@@ -28,8 +35,6 @@ export const DATA = {
   ],
   navbar: [
     { href: "/", icon: HomeIcon, label: "Home" },
-    { href: "/journal", icon: NotebookPenIcon, label: "Journal" },
-    { href: "/book", icon: NotebookIcon, label: "Book" },
   ],
   contact: {
     email: "riteshhiremath6@gmail.com",
@@ -83,7 +88,7 @@ export const DATA = {
       start: "Nov 2025",
       end: "Present",
       description:
-        "Building, designing and scaling Sweethawk apps for Zendesk. Full-stack development with Ruby on Rails, PostgreSQL, and architecting the product from the ground up."
+        "I'm building our new Zendesk product, called Workflows. It's a visual builder with approvals that automates processes like change management, employee onboarding and asset requests. I work directly with our product manager from idea to launch, including the in-app campaigns that announce new features. I work across the full stack in Ruby on Rails and PostgreSQL, and I use AI every day.",
     },
     {
       company: "MagicLabs",
@@ -93,9 +98,9 @@ export const DATA = {
       title: "Co-Founder",
       logoUrl: "/magiclabs.png",
       start: "August 2025",
-      end: "Present",
+      end: "Dec 2025",
       description:
-        "Building MVPs, AI agents & helping founders grow startups"
+        "I co-founded MagicLabs. We built MVPs and AI agents, and helped founders grow their startups.",
     },
     {
       company: "Desapex",
@@ -107,7 +112,7 @@ export const DATA = {
       start: "Jan 2025",
       end: "May 2025",
       description:
-        "Developed a construction progress management system by processing 360-degree site scans into point cloud data using Instant-NGP and photogrammetry tools. Implemented point cloud segmentation with Open3D and PointNet for automated progress tracking. Contributed to a Digital Twin system for real-time construction insights."
+        "I built a system that tracks progress on construction sites. It turns 360-degree site scans into point clouds using Instant-NGP and photogrammetry, and I used Open3D and PointNet to segment them so progress gets tracked automatically. I also worked on a digital twin that shows what's happening on site in real time.",
     }
   ],
   education: [
@@ -128,6 +133,42 @@ export const DATA = {
       end: "2025",
     },
   ],
+  // Live on the App Store: the cards under "Shipped & in use"
+  apps: [
+    {
+      name: "Tagaway",
+      subtitle: "Travel packing list for iPhone",
+      icon: "/projects/tagaway/icon.png",
+      description:
+        "Tell it where you're going and it makes a packing list for everyone coming, based on the weather, your bag and what you'll be doing. It also plans your days, keeps your bookings together and puts every trip on a 3D globe.",
+      technologies: ["SwiftUI", "MapKit", "WeatherKit", "WidgetKit", "Live Activities", "RevenueCat"],
+      links: [
+        { label: "App Store", href: "https://apps.apple.com/us/app/tagaway-travel-packing-list/id6842779549" },
+        { label: "Website", href: "https://tagaway.app/" },
+      ],
+      screens: [
+        { src: "/projects/tagaway/screen-1.jpg", alt: "Tagaway home screen: a 3D globe with trips pinned on it" },
+        { src: "/projects/tagaway/screen-2.jpg", alt: "Packing list with a tab for each traveller" },
+        { src: "/projects/tagaway/screen-3.jpg", alt: "Day-by-day itinerary with a flight, places and the weather" },
+        { src: "/projects/tagaway/screen-4.jpg", alt: "Travel stats: countries, distance and days away" },
+      ],
+    },
+    {
+      name: "GeoInsight",
+      subtitle: "Geopolitics on a 3D globe",
+      icon: "/projects/geoinsight/icon.png",
+      description:
+        "Spin the globe and tap any country to see what's behind the news. You can turn on layers for oil routes, conflicts and military bases, compare up to three countries, and ask follow-up questions in a chat.",
+      technologies: ["React Native", "OpenAI", "PostgreSQL", "Clerk Auth", "RevenueCat"],
+      links: [{ label: "App Store", href: "https://apps.apple.com/us/app/geoinsight-geopolitics/id6757919941" }],
+      screens: [
+        { src: "/projects/geoinsight/app-globe.jpg", alt: "GeoInsight home screen: a 3D globe linking countries" },
+        { src: "/projects/geoinsight/app-layers.jpg", alt: "Oil routes and chokepoints drawn on the globe" },
+        { src: "/projects/geoinsight/app-analysis.jpg", alt: "Written analysis of how three countries relate" },
+        { src: "/projects/geoinsight/app-chat.jpg", alt: "Chat answering a follow-up question about two countries" },
+      ],
+    },
+  ],
   projects: [
     {
       title: "GeoInsight",
@@ -135,7 +176,7 @@ export const DATA = {
       dates: "January 2026 - Present",
       active: true,
       description:
-        "An iOS app that transforms geopolitical understanding into an interactive experience. Explore 200+ countries on a living 3D globe with AI-powered insights, conflict layers, military bases, oil routes, and more.",
+        "An iOS app I made for exploring geopolitics. You can spin a 3D globe, open any of 200+ countries, and see conflicts, military bases, oil routes and more, with AI to explain it.",
       technologies: [
         "React Native",
         "OpenAI",
@@ -154,13 +195,24 @@ export const DATA = {
       ],
       image: "/geoinsight.png",
       video: "",
+      tagline: "Geopolitics on a living 3D globe.",
+      highlights: [
+        "Explore 200+ countries on an interactive 3D globe",
+        "AI-powered insights for every country",
+        "Conflict layers, military bases and oil routes on the map",
+        "Shipped on the App Store with subscriptions via RevenueCat",
+      ],
+      gallery: ["/projects/geoinsight/screen-1.jpg", "/projects/geoinsight/screen-2.jpg", "/projects/geoinsight/screen-3.jpg", "/projects/geoinsight/screen-4.jpg", "/projects/geoinsight/screen-5.jpg"],
+      // App Store screenshots are portrait phone screens
+      galleryKind: "phone",
+      icon: "/projects/geoinsight/icon.png",
     },
     {
       title: "MagicLabs",
       href: "https://www.magiclabs.studio/",
-      dates: "August 2025 - Present",
-      active: true,
-      description: "MagicLabs is a platform that helps founders grow their startups.",
+      dates: "August 2025",
+      active: false,
+      description: "A platform I co-founded to help founders grow their startups.",
       technologies: [
         "Next.js",
         "Typescript",
@@ -176,27 +228,23 @@ export const DATA = {
         "Shadcn UI",
       ],
       links: [
-        {
-          type: "Website",
-          href: "https://www.magiclabs.studio/",
-          icon: <Icons.globe className="size-3" />,
-        },
       ],
       image:"",
       video: "https://github.com/user-attachments/assets/5d1671c6-8c81-4c41-950e-ef6b1f50e6db",
+      gallery: ["/projects/magiclabs/shot-1.jpg", "/projects/magiclabs/shot-2.jpg", "/projects/magiclabs/shot-3.jpg", "/projects/magiclabs/shot-4.jpg"],
     },
     {
       title: "FoundersKit",
       href: "https://founderskit.in",
       dates: "July 2025",
-      active: true,
-      description: "FoundersKit is a platform that helps founders grow their startups.",
+      active: false,
+      description: "I co-founded this one too, also to help founders grow their startups.",
       technologies: [
         "Next.js",
         "Typescript",
         "PostgreSQL",
         "GeminiAI",
-        "Ocktokit",
+        "Octokit",
         "Prisma",
         "TailwindCSS",
         "Stripe",
@@ -208,23 +256,29 @@ export const DATA = {
           href: "https://founderskit.in",
           icon: <Icons.globe className="size-3" />,
         },
+        {
+          type: "Article",
+          href: "https://dev.to/ritesh_hiremath_eb6abb681/most-ai-no-code-tools-build-demos-i-built-founderskit-to-build-startups-2nkh",
+          icon: <Icons.globe className="size-3" />,
+        },
       ],
       image:"",
-      video: "https://github.com/user-attachments/assets/f0e04d96-7b6d-41ba-b706-16a108d55318"
+      video: "https://github.com/user-attachments/assets/f0e04d96-7b6d-41ba-b706-16a108d55318",
+      gallery: ["/projects/founderskit/shot-1.jpg", "/projects/founderskit/shot-2.jpg", "/projects/founderskit/shot-3.jpg"],
     },
     {
       title: "Gitonboard",
       href: "https://gitonboard.com",
-      dates: "Jan 2025 - Present",
-      active: true,
+      dates: "January 2025",
+      active: false,
       description:
-        "A GitHub RAG-powered application that helps new open-source contributors onboard faster. Provides a personalized chatbot for each GitHub repo or organization, leveraging Gemini API to simplify documentation and contribute faster.",
+        "I built this to help people get started with open source. Each GitHub repo or organization gets its own chatbot you can ask questions.",
       technologies: [
         "Next.js",
         "Typescript",
         "PostgreSQL",
         "GeminiAI",
-        "Ocktokit",
+        "Octokit",
         "Prisma",
         "TailwindCSS",
         "Stripe",
@@ -232,22 +286,23 @@ export const DATA = {
       ],
       links: [
         {
-          type: "Website",
-          href: "https://gitonboard.com",
-          icon: <Icons.globe className="size-3" />,
+          type: "Source",
+          href: "https://github.com/Ritesh2351235/gitOnboard",
+          icon: <Icons.github className="size-3" />,
         },
       ],
       image: "",
       video:
         "https://github.com/user-attachments/assets/814a7c27-32f7-4dde-8160-ed8a5bc8616b",
+      gallery: ["/projects/gitonboard/shot-1.jpg", "/projects/gitonboard/shot-2.jpg", "/projects/gitonboard/shot-3.jpg"],
     },
     {
       title: "FluentAI",
       href: "https://fluentai-coral.vercel.app/",
       dates: "Jan 2025 - February 2025",
-      active: true,
+      active: false,
       description:
-        "An AI-powered language learning app that helps users improve their English faster. Analyzes speaking behavior through read-aloud tasks and scores pronunciation using AssemblyAI.",
+        "An app for getting better at spoken English. You read something aloud and it scores your pronunciation using AssemblyAI.",
       technologies: [
         "React.js",
         "Typescript",
@@ -257,26 +312,27 @@ export const DATA = {
       ],
       links: [
         {
-          type: "Website",
-          href: "https://fluentai-coral.vercel.app/",
-          icon: <Icons.globe className="size-3" />,
-        },
-        {
           type: "Source",
           href: "https://github.com/Ritesh2351235/Fluentai",
           icon: <Icons.github className="size-3" />,
         },
+        {
+          type: "Article",
+          href: "https://dev.to/ritesh_hiremath_eb6abb681/fluentai-your-all-in-one-solution-for-mastering-english-communication-32b3",
+          icon: <Icons.globe className="size-3" />,
+        },
       ],
       image: "",
       video: "https://github.com/user-attachments/assets/78458f65-b8e3-4289-b195-98e0c7dac7d5",
+      gallery: ["/projects/fluentai/shot-1.jpg"],
     },
     {
       title: "JarvisAI",
       href: "https://screenpi.pe/",
       dates: "Feb 2025 - March 2025",
-      active: true,
+      active: false,
       description:
-        "A personal AI assistant that monitors the desktop screen in real-time using ScreenPipe. Processes data with OpenAI for reasoning and Deepgram for audio transcription & TTS, creating an interactive companion experience.",
+        "An assistant that watches your screen and talks to you. ScreenPipe reads the screen, OpenAI does the thinking and Deepgram handles the voice.",
       technologies: [
         "Next.js",
         "Typescript",
@@ -290,21 +346,22 @@ export const DATA = {
       ],
       links: [
         {
-          type: "Website",
-          href: "https://screenpi.pe/",
-          icon: <Icons.globe className="size-3" />,
+          type: "Source",
+          href: "https://github.com/Ritesh2351235/jarvisAI",
+          icon: <Icons.github className="size-3" />,
         },
       ],
       image: "",
       video: "https://github.com/user-attachments/assets/3308104b-28ad-4ed8-8e2c-e212bb1c2018",
+      gallery: ["/projects/jarvisai/shot-1.jpg", "/projects/jarvisai/shot-2.jpg", "/projects/jarvisai/shot-3.jpg"],
     },
     {
       title: "NutritionAI",
       href: "https://nutrition-ai-bay.vercel.app/",
       dates: "November 2024 - December 2024",
-      active: true,
+      active: false,
       description:
-        "An AI-powered app that analyzes meal images using the LLaVA and Mistral models to provide nutritional insights and personalized diet recommendations based on user goals.",
+        "Take a photo of your meal and it breaks down the nutrition, then suggests what to eat based on your goals. It runs on LLaVA and Mistral.",
       technologies: [
         "React.js",
         "Typescript",
@@ -317,22 +374,28 @@ export const DATA = {
       ],
       links: [
         {
-          type: "Website",
-          href: "https://nutrition-ai-bay.vercel.app/",
+          type: "Source",
+          href: "https://github.com/Ritesh2351235/nutrition-ai",
+          icon: <Icons.github className="size-3" />,
+        },
+        {
+          type: "Article",
+          href: "https://dev.to/ritesh_hiremath_eb6abb681/nutritionai-your-personal-ai-powered-nutrition-guide-for-smarter-eating-771",
           icon: <Icons.globe className="size-3" />,
         },
       ],
       image: "",
       video:
         "https://github.com/user-attachments/assets/16367358-9dd2-4ad1-a61c-437c487b6ffb",
+      gallery: ["/projects/nutritionai/shot-1.jpg"],
     },
     {
       title: "Omira",
       href: "https://omira.vercel.app/",
-      dates: "April 2025 - Present",
-      active: true,
+      dates: "April 2025",
+      active: false,
       description:
-        "Omira is an innovative AI-powered personal mentor that helps you unlock your full potential by providing deep insights into your health and conversations.",
+        "An AI mentor that gives you insights from your health and your conversations.",
       technologies: [
         "React.js",
         "Typescript",
@@ -347,40 +410,14 @@ export const DATA = {
       ],
       links: [
         {
-          type: "Website",
-          href: "https://nutrition-ai-bay.vercel.app/",
-          icon: <Icons.globe className="size-3" />,
+          type: "Source",
+          href: "https://github.com/Ritesh2351235/Omira",
+          icon: <Icons.github className="size-3" />,
         },
       ],
       image: "https://github.com/user-attachments/assets/c116933b-d810-4b2d-bbc8-011ef80e7cba",
       video: "",
-    },
-    {
-      title: "LogoGPT",
-      href: "https://logogpt.fun/",
-      dates: "May 2025 - Present",
-      active: true,
-      description: "logoGPT is an AI-powered app that generates professional, high-quality logos in seconds — fast, affordable, and tailored to your brand.",
-      technologies: [
-        "Next.js",
-        "Typescript",
-        "Neon.tech",
-        "Prisma",
-        "TailwindCSS",
-        "Shadcn UI",
-        "OpenAI",
-        "Vercel",
-        "Razorpay",
-      ],
-      links: [
-        {
-          type: "Website",
-          href: "https://logogpt.fun/",
-          icon: <Icons.globe className="size-3" />,
-        },
-      ],
-      image: "",
-      video: "https://logo-gpt.s3.ap-south-1.amazonaws.com/portfolio/logoGPT.mp4",
+      gallery: ["/projects/omira/shot-1.jpg"],
     },
   ],
   hackathons: [
@@ -389,17 +426,17 @@ export const DATA = {
       dates: "March 15th - 17th, 2025",
       location: "Online",
       description:
-        "Developed seeforme, an ai-powered vision assistant that analyzes real-time video, answers user queries, and enhances accessibility for visually impaired individuals.",
+        "I built seeforme, an assistant for visually impaired people. It looks at live video and answers questions about what it sees.",
       image:
         "/nebuis.jpg",
       links: [
         {
-          title: "Seeforme",
+          title: "Live demo",
           icon: <Icons.globe className="h-4 w-4" />,
           href: "https://seeforme.vercel.app/",
         },
         {
-          title: "Seeforme",
+          title: "Source",
           icon: <Icons.github className="h-4 w-4" />,
           href: "https://github.com/Ritesh2351235/seeforme",
         },
@@ -410,17 +447,17 @@ export const DATA = {
       dates: "March 2nd - 31st, 2025",
       location: "Online",
       description:
-        "Developed Omira, an AI-powered personal mentor that helps you unlock your full potential by providing deep insights into your health and conversations.",
+        "I built Omira, an AI mentor that gives you insights from your health and your conversations.",
       image:
         "/omi.webp",
       links: [
         {
-          title: "Devpost",
+          title: "Devfolio",
           icon: <Icons.globe className="h-4 w-4" />,
           href: "https://devfolio.co/projects/omira-aipowered-personal-mentor-f2e3",
         },
         {
-          title: "Omira",
+          title: "Source",
           icon: <Icons.github className="h-4 w-4" />,
           href: "https://github.com/Ritesh2351235/Omira",
         },
@@ -431,13 +468,13 @@ export const DATA = {
       dates: "February 28th - March 4th, 2025",
       location: "Online",
       description:
-        "Developed JarvisAI, a personal AI assistant that monitors the desktop screen and provides guidance in real-time.",
+        "I built JarvisAI, an assistant that watches your screen and helps you in real time.",
       icon: "public",
       image:
         "/screenpipe.png",
       links: [
         {
-          title: "screenpipe",
+          title: "Screenpipe",
           icon: <Icons.globe className="h-4 w-4" />,
           href: "https://screenpi.pe/",
         },
@@ -448,12 +485,12 @@ export const DATA = {
       dates: "January 15th - 26th, 2025",
       location: "Online",
       description:
-        "Deveoped a financial ai agent FreedomFund which analyses user spendings and their finances to provide personalised article and recommendations.",
+        "I built FreedomFund, an AI agent that looks at your spending and finances, then gives you articles and recommendations that fit.",
       image:
         "/agentai.png",
       links: [
         {
-          title: "agenai",
+          title: "FreedomFund",
           icon: <Icons.globe className="h-4 w-4" />,
           href: "https://agent.ai/profile/freedomFund",
         },
@@ -464,12 +501,12 @@ export const DATA = {
       dates: "November 13th - December 5th, 2024",
       location: "Online",
       description:
-        "Developed FluentAI, a web application that analyzes text using the AssemblyAI model to provide language learning insights and personalized language learning recommendations based on user goals.",
+        "I built FluentAI, a web app that uses AssemblyAI to show how you're doing with a language and what to work on next, based on your goals.",
       image:
         "./assemblyai.png",
       links: [
         {
-          title: "FluentAI",
+          title: "Source",
           icon: <Icons.github className="h-4 w-4" />,
           href: "https://github.com/Ritesh2351235/Fluentai",
         },
@@ -480,12 +517,12 @@ export const DATA = {
       dates: "October 30th - November 10th, 2024",
       location: "Online",
       description:
-        "Developed NutritionAI, a web application that analyzes meal images using the LLaVA and Mistral models to provide nutritional insights and personalized diet recommendations based on user goals.",
+        "I built NutritionAI, a web app that breaks down the nutrition in a photo of your meal and suggests what to eat based on your goals. It runs on LLaVA and Mistral.",
       image:
         "/timescalepgai.png",
       links: [
         {
-          title: "NutritionAI",
+          title: "Source",
           icon: <Icons.github className="h-4 w-4" />,
           href: "https://github.com/Ritesh2351235/nutrition-ai",
         },
@@ -526,55 +563,5 @@ export const DATA = {
       src: "/gallery/9.jpg",
       alt: "Travel memories"
     }
-  ],
-  journal: [
-    {
-      type: "event",
-      date: "Jun 2026",
-      caption: "AI Engineer Melbourne ✦",
-      text: "Spent the day at AI Engineer Melbourne. Walked in unsure how I'd compete using AI for everything, left realizing the fundamentals still matter, and that I want to be a product engineer, not just a coder.",
-      mood: "🧠",
-      href: "https://www.linkedin.com/feed/update/urn:li:ugcPost:7471207495823159296/",
-      tape: "amber",
-      rotate: -1.5,
-    },
-    {
-      type: "photo",
-      date: "Jun 2026",
-      caption: "rambler's track, the dandenongs 🌿",
-      src: "/ritesh-5.jpg",
-      fit: "contain",
-      aspect: "3 / 4",
-      tape: "blue",
-      rotate: 2.5,
-    },
-    {
-      type: "event",
-      date: "May 2026",
-      caption: "Claude Impact Lab, first APAC cohort 🙌",
-      text: "First Anthropic Claude Impact Lab hackathon in Melbourne. A weekend of building, experimenting & connecting with the city's AI community as part of the first APAC cohort.",
-      mood: "🤝",
-      href: "https://www.linkedin.com/feed/update/urn:li:share:7463116519116279808/",
-      tape: "pink",
-      rotate: 1.5,
-    },
-    {
-      type: "photo",
-      date: "May 2026",
-      caption: "building all weekend ⚡",
-      src: "/gallery/3.jpg",
-      tape: "none",
-      pin: true,
-      rotate: -2.5,
-    },
-    {
-      type: "note",
-      date: "Apr 2026",
-      text: "three pages of bad ideas.\none of them might not be.",
-      mood: "☕",
-      tape: "none",
-      pin: true,
-      rotate: 2,
-    },
   ],
 } as const;
